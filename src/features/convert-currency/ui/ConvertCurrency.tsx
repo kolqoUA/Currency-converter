@@ -35,8 +35,25 @@ export const ConvertCurrency = ({ renderSaveAction }: ConvertCurrencyProps) => {
 		handleTargetCurrencyChange,
 	} = useConvertCurrency()
 
-	if (isLoading) return <div className={cls.currency}>Завантаження...</div>
-	if (error) return <div className={cls.currency}>Помилка: {error}</div>
+	// Красивий стан завантаження
+	if (isLoading) {
+		return (
+			<div className={cls.statusContainer}>
+				<div className={cls.spinner}></div>
+				<p className={cls.statusText}>Оновлення курсів...</p>
+			</div>
+		)
+	}
+
+	// Красивий стан помилки
+	if (error) {
+		return (
+			<div className={cls.statusContainer}>
+				<div className={cls.errorIcon}>!</div>
+				<p className={cls.errorText}>{error}</p>
+			</div>
+		)
+	}
 
 	const currentTargetObj = currencyList.find(item => item.cc === targetCurrency)
 

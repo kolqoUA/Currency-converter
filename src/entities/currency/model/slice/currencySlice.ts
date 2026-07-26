@@ -25,7 +25,11 @@ export const fetchCurrencies = createAsyncThunk<
 
     return response.data
 	} catch (e) {
-		return thunkAPI.rejectWithValue('error')
+		if (e instanceof Error) {
+			return thunkAPI.rejectWithValue(e.message)
+		}
+
+		return thunkAPI.rejectWithValue('Сталася невідома помилка')
 	}
 })
 
