@@ -26,7 +26,6 @@ export const SavedConversionsBoard = () => {
 
 	return (
 		<div className={cls.board}>
-			<h3>Збережені розрахунки</h3>
 			<div className={cls.list}>
 				{savedItems.map((item, index) => (
 					<SavedConversionCard

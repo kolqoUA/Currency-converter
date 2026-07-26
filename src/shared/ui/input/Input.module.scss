@@ -1,0 +1,17 @@
+.input {
+  width: 100%;
+  background-color: var(--theme-secondary-bg-color);
+  color: var(--theme-text-color);
+  border: 1px solid var(--theme-border-color);
+  border-radius: 8px;
+  padding: 0.875rem 1rem;
+  font-size: 1rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s ease;
+  box-sizing: border-box;
+
+  &:focus {
+    border-color: var(--theme-primary-color);
+  }
+}

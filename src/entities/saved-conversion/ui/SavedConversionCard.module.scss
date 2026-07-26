@@ -1,0 +1,26 @@
+.card {
+  background-color: var(--theme-secondary-bg-color);
+  border: 1px solid var(--theme-border-color);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  transition: transform 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.amounts {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--theme-text-color);
+}
+
+.rate {
+  font-size: 0.875rem;
+  color: var(--theme-subtext-color);
+}

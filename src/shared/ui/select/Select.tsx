@@ -1,6 +1,5 @@
-import cls from './Select.module.scss'
-
 import { useState } from 'react'
+import cls from './Select.module.scss'
 
 interface SelectProps {
 	options: string[]
@@ -10,22 +9,28 @@ interface SelectProps {
 
 export const Select = ({ selected, options, onChange }: SelectProps) => {
 	const [isOpen, setIsOpen] = useState(false)
-
 	const currentValue = selected || options[0]
 
 	const handleOptionClick = (option: string) => {
-		onChange?.(option) 
-		setIsOpen(false) 
+		onChange?.(option)
+		setIsOpen(false)
 	}
 
 	return (
-		<div>
-			<div onClick={() => setIsOpen(!isOpen)}>{currentValue}</div>
+		<div className={cls.selectWrapper}>
+			<div className={cls.trigger} onClick={() => setIsOpen(!isOpen)}>
+				{currentValue}
+				<span className={isOpen ? cls.arrowOpen : cls.arrow}>▼</span>
+			</div>
 
 			{isOpen && (
-				<div>
+				<div className={cls.dropdown}>
 					{options.map(option => (
-						<div key={option} onClick={() => handleOptionClick(option)}>
+						<div
+							key={option}
+							className={cls.option}
+							onClick={() => handleOptionClick(option)}
+						>
 							{option}
 						</div>
 					))}
